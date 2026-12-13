@@ -1,0 +1,38 @@
+{% extends 'mahasiswalenny/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Daftar Mahasiswa</h2>
+
+<p>
+    <a href="{% url 'tambah_mahasiswa' %}" class="btn">Tambah Mahasiswa</a>
+</p>
+
+<table class="tabel">
+    <tr>
+        <th>NIM</th>
+        <th>Nama</th>
+        <th>Program Studi</th>
+        <th>Angkatan</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for mhs in mahasiswa %}
+    <tr>
+        <td>{{ mhs.nim }}</td>
+        <td>{{ mhs.nama }}</td>
+        <td>{{ mhs.programstudi }}</td>
+        <td>{{ mhs.angkatan|default_if_none:"-" }}</td>
+        <td>
+            <a href="{% url 'edit_mahasiswa' mhs.id %}" class="aksi aksi-edit">Edit</a> |
+            <a href="{% url 'hapus_mahasiswa' mhs.id %}" class="aksi aksi-hapus"
+               onclick="return confirm('Hapus data {{ mhs.nama|escapejs }}?');">Hapus</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">Belum ada data.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

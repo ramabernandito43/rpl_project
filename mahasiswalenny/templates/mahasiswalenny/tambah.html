@@ -1,0 +1,26 @@
+{% extends 'mahasiswalenny/base.html' %}
+{% load static %}
+{% block content %}
+
+<h2>Tambah Mahasiswa</h2>
+
+{% if errors %}
+<ul class="error">
+    {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" class="form-mhs">
+    {% csrf_token %}
+    <label>NIM:
+        <input type="text" name="nim" value="{{ data.nim }}" maxlength="15" required></label><br>
+    <label>Nama:
+        <input type="text" name="nama" value="{{ data.nama }}" maxlength="100" required></label><br>
+    <label>Program Studi:
+        <input type="text" name="programstudi" value="{{ data.programstudi }}" maxlength="50" required></label><br>
+    <label>Angkatan:
+        <input type="number" name="angkatan" value="{{ data.angkatan }}" min="1900" max="2100" required></label><br>
+    <button type="submit" class="btn">Simpan</button>
+    <a href="{% url 'daftar' %}" class="btn btn-kembali">Kembali</a>
+</form>
+{% endblock %}

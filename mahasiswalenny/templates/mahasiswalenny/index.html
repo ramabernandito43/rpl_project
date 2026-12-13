@@ -1,0 +1,15 @@
+{% extends 'mahasiswalenny/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <img src="{% static 'mahasiswalenny/img/Logo-USM-Color.png' %}"
+    alt="Logo USM" class="logo" />
+
+    <h2>Selamat Datang di Praktikum RPL</h2>
+
+    <p>Ini adalah halaman index yang dibuat menggunakan Django template.</p>
+
+    <a href="{% url 'daftar' %}" class="btn" id="btn-mulai">Mulai</a>
+</section>
+{% endblock %}

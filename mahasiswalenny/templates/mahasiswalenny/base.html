@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum RPL - Django</title>
+    <link rel="stylesheet" href="{% static 'mahasiswalenny/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Praktikum RPL - Django</h1>
+        <p class="subjudul">Laboratorium Rekayasa Perangkat Lunak &bull; Kelas RPL</p>
+
+        <nav class="menubar">
+            <a href="{% url 'index' %}">Beranda</a>
+            <a href="{% url 'daftar' %}">Daftar Mahasiswa</a>
+            {% if user.is_authenticated %}
+                <span class="user-info">Halo, {{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="menu-logout">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="menu-login">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Praktikum ke 5</p>
+    </footer>
+
+    <script src="{% static 'mahasiswalenny/js/main.js' %}"></script>
+</body>
+</html>
